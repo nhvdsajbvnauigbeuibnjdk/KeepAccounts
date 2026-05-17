@@ -1,0 +1,164 @@
+.book-bar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.book-name {
+  font-size: 34rpx;
+  font-weight: 800;
+  margin-top: 8rpx;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  color: #ffffff;
+}
+
+.hero__label {
+  opacity: 0.85;
+  font-size: 28rpx;
+}
+
+.hero__balance {
+  margin-top: 16rpx;
+  font-size: 64rpx;
+  font-weight: 700;
+}
+
+.hero__grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.light,
+.light-text {
+  color: #ffffff;
+}
+
+.budget {
+  margin-top: 24rpx;
+}
+
+.budget__top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.budget__amount {
+  font-size: 40rpx;
+  font-weight: 800;
+  margin-top: 8rpx;
+}
+
+.budget__remain {
+  color: #0ea5e9;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.bar {
+  background: #e2e8f0;
+  border-radius: 999rpx;
+  height: 18rpx;
+  margin: 22rpx 0 12rpx;
+  overflow: hidden;
+}
+
+.bar__inner {
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  border-radius: 999rpx;
+  height: 100%;
+}
+
+.section-title {
+  align-items: center;
+  display: flex;
+  font-size: 34rpx;
+  font-weight: 700;
+  justify-content: space-between;
+  margin: 34rpx 4rpx 18rpx;
+}
+
+.mini {
+  font-size: 26rpx;
+  line-height: 64rpx;
+  margin: 0;
+  min-width: 150rpx;
+}
+
+.empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 60rpx 32rpx;
+  text-align: center;
+}
+
+.empty__icon {
+  font-size: 76rpx;
+}
+
+.empty__title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record {
+  align-items: center;
+  display: flex;
+  gap: 20rpx;
+}
+
+.record__icon {
+  align-items: center;
+  background: #f1f5f9;
+  border-radius: 22rpx;
+  display: flex;
+  font-size: 40rpx;
+  height: 80rpx;
+  justify-content: center;
+  width: 80rpx;
+}
+
+.record__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record__title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.record__meta {
+  color: #64748b;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record__amount {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.income {
+  color: #16a34a;
+}
+
+.expense {
+  color: #ef4444;
+}

@@ -1,0 +1,146 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.form {
+  margin-top: 24rpx;
+}
+
+.field-label {
+  color: #475569;
+  font-size: 26rpx;
+  font-weight: 700;
+  margin: 26rpx 0 16rpx;
+}
+
+.field-label:first-child {
+  margin-top: 0;
+}
+
+.picker-row {
+  background: #f8fafc;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+  color: #0f172a;
+  font-size: 30rpx;
+  min-height: 84rpx;
+  padding: 22rpx 24rpx;
+}
+
+.amount-input {
+  align-items: center;
+  border-bottom: 2rpx solid #e2e8f0;
+  display: flex;
+  font-size: 52rpx;
+  font-weight: 700;
+  gap: 16rpx;
+  padding: 8rpx 0 24rpx;
+}
+
+.amount-input input {
+  flex: 1;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+.submit {
+  margin-top: 28rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  margin: 34rpx 4rpx 18rpx;
+}
+
+.empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 60rpx 32rpx;
+  text-align: center;
+}
+
+.empty__icon {
+  font-size: 76rpx;
+}
+
+.empty__title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.budget__top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.budget__name {
+  font-size: 32rpx;
+  font-weight: 800;
+  margin-bottom: 8rpx;
+}
+
+.bar {
+  background: #e2e8f0;
+  border-radius: 999rpx;
+  height: 18rpx;
+  margin: 22rpx 0 12rpx;
+  overflow: hidden;
+}
+
+.bar__inner {
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  border-radius: 999rpx;
+  height: 100%;
+}
+
+.bar__inner.over {
+  background: #ef4444;
+}
+
+.budget__bottom {
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.mini {
+  font-size: 24rpx;
+  line-height: 54rpx;
+  margin: 0;
+  min-width: 110rpx;
+}
+
+.danger-button {
+  background: #fee2e2;
+  border-radius: 999rpx;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.danger-button::after {
+  border: 0;
+}
+
+.income {
+  color: #16a34a;
+}
+
+.expense {
+  color: #ef4444;
+}

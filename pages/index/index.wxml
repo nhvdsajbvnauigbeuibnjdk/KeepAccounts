@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="book-bar card">
+    <picker mode="selector" range="{{books}}" range-key="name" bindchange="chooseBook">
+      <view>
+        <view class="muted">当前账本</view>
+        <view class="book-name">{{currentBook.name}}</view>
+      </view>
+    </picker>
+    <button class="ghost-button mini" bindtap="goBooks">管理</button>
+  </view>
+
+  <view class="hero card">
+    <view class="hero__label">{{monthKey}} 收支概览</view>
+    <view class="hero__balance">¥{{summary.balance}}</view>
+    <view class="hero__grid">
+      <view>
+        <view class="muted light">收入</view>
+        <view class="income light-text">¥{{summary.income}}</view>
+      </view>
+      <view>
+        <view class="muted light">支出</view>
+        <view class="expense light-text">¥{{summary.expense}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="budget card">
+    <view class="budget__top">
+      <view>
+        <view class="muted">本月总预算</view>
+        <view class="budget__amount">¥{{budgetOverview.amount}}</view>
+      </view>
+      <view class="budget__remain">剩余 ¥{{budgetOverview.remain}}</view>
+    </view>
+    <view class="bar">
+      <view class="bar__inner" style="width: {{budgetOverview.percent > 100 ? 100 : budgetOverview.percent}}%;"></view>
+    </view>
+    <view class="muted">已用 ¥{{budgetOverview.spent}} · {{budgetOverview.percent}}%</view>
+  </view>
+
+  <view class="section-title">
+    <text>本月明细</text>
+    <button class="ghost-button mini" bindtap="goAdd">记一笔</button>
+  </view>
+
+  <view wx:if="{{records.length === 0}}" class="empty card">
+    <view class="empty__icon">📝</view>
+    <view class="empty__title">还没有账单</view>
+    <view class="muted">点击“记一笔”开始记录你的第一笔收支。</view>
+  </view>
+
+  <view wx:else class="record-list">
+    <view wx:for="{{records}}" wx:key="id" class="record card" bindtap="editRecord" bindlongpress="deleteRecord" data-id="{{item.id}}">
+      <view class="record__icon">{{item.category.icon}}</view>
+      <view class="record__main">
+        <view class="record__title">{{item.title}}</view>
+        <view class="record__meta">{{item.date}} {{item.time}} · {{item.payee || '未填写收款人'}} · {{item.category.name}}</view>
+      </view>
+      <view class="record__amount {{item.type === 'income' ? 'income' : 'expense'}}">
+        {{item.type === 'income' ? '+' : '-'}}¥{{item.amountText}}
+      </view>
+    </view>
+  </view>
+</view>

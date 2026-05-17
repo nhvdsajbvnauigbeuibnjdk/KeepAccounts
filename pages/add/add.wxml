@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="type-tabs card">
+    <view class="type-tab {{type === 'expense' ? 'active expense-bg' : ''}}" data-type="expense" bindtap="changeType">支出</view>
+    <view class="type-tab {{type === 'income' ? 'active income-bg' : ''}}" data-type="income" bindtap="changeType">收入</view>
+  </view>
+
+  <view class="form card">
+    <view class="field-label">金额</view>
+    <view class="amount-input">
+      <text>¥</text>
+      <input type="digit" placeholder="0.00" value="{{amount}}" bindinput="inputAmount" focus />
+    </view>
+
+    <view class="field-label">账本</view>
+    <picker mode="selector" range="{{books}}" range-key="name" bindchange="chooseBook">
+      <view class="picker-row">{{selectedBookName}}</view>
+    </picker>
+
+    <view class="field-label">分类</view>
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="id" class="category {{categoryId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="chooseCategory">
+        <view class="category__icon">{{item.icon}}</view>
+        <view>{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="two-columns">
+      <view>
+        <view class="field-label">日期</view>
+        <picker mode="date" value="{{date}}" bindchange="changeDate">
+          <view class="picker-row">{{date}}</view>
+        </picker>
+      </view>
+      <view>
+        <view class="field-label">时间</view>
+        <picker mode="time" value="{{time}}" bindchange="changeTime">
+          <view class="picker-row">{{time}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-label">{{type === 'income' ? '付款方 / 来源' : '收款人'}}</view>
+    <input class="note-input" maxlength="30" placeholder="例如：公司、商户、朋友" value="{{payee}}" bindinput="inputPayee" />
+
+    <view class="field-label">用途</view>
+    <input class="note-input" maxlength="30" placeholder="例如：午餐、地铁、工资" value="{{purpose}}" bindinput="inputPurpose" />
+
+    <view class="field-label">备注</view>
+    <input class="note-input" maxlength="50" placeholder="补充说明，可不填" value="{{note}}" bindinput="inputNote" />
+  </view>
+
+  <button class="primary-button submit" bindtap="submitRecord">{{editId ? '更新账单' : '保存账单'}}</button>
+</view>

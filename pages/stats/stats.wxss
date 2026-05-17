@@ -1,0 +1,86 @@
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.balance {
+  font-size: 58rpx;
+  font-weight: 800;
+  margin-top: 10rpx;
+}
+
+.overview__row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin: 34rpx 4rpx 18rpx;
+}
+
+.empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 60rpx 32rpx;
+  text-align: center;
+}
+
+.empty__icon {
+  font-size: 76rpx;
+}
+
+.empty__title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.stat__header {
+  align-items: center;
+  display: flex;
+  font-size: 30rpx;
+  font-weight: 700;
+  justify-content: space-between;
+}
+
+.stat__name {
+  color: #0f172a;
+}
+
+.bar {
+  background: #e2e8f0;
+  border-radius: 999rpx;
+  height: 18rpx;
+  margin-top: 22rpx;
+  overflow: hidden;
+}
+
+.bar__inner {
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  border-radius: 999rpx;
+  height: 100%;
+}
+
+.bar__inner.over {
+  background: #ef4444;
+}
+
+.income {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.expense {
+  color: #ef4444;
+  font-weight: 700;
+}
