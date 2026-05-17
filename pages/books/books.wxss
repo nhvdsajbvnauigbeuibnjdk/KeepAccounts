@@ -1,0 +1,84 @@
+.form-title,
+.section-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  margin: 34rpx 4rpx 18rpx;
+}
+
+.input {
+  background: #f8fafc;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  margin-top: 18rpx;
+  min-height: 84rpx;
+  padding: 22rpx 24rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.action {
+  flex: 1;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.book {
+  align-items: center;
+  display: flex;
+  gap: 20rpx;
+}
+
+.book__main {
+  flex: 1;
+}
+
+.book__name {
+  font-size: 32rpx;
+  font-weight: 800;
+  margin-bottom: 8rpx;
+}
+
+.tag {
+  background: #dcfce7;
+  border-radius: 999rpx;
+  color: #16a34a;
+  font-size: 22rpx;
+  margin-left: 10rpx;
+  padding: 4rpx 12rpx;
+}
+
+.book__ops {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.op {
+  font-size: 24rpx;
+  line-height: 54rpx;
+  min-width: 110rpx;
+}
+
+.danger-button {
+  background: #fee2e2;
+  border-radius: 999rpx;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.danger-button::after {
+  border: 0;
+}

@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="card overview">
+    <view>
+      <view class="muted">{{currentBook.name}} · {{monthKey}} 结余</view>
+      <view class="balance">¥{{summary.balance}}</view>
+    </view>
+    <view class="overview__row">
+      <view>
+        <view class="muted">收入</view>
+        <view class="income">¥{{summary.income}}</view>
+      </view>
+      <view>
+        <view class="muted">支出</view>
+        <view class="expense">¥{{summary.expense}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">预算执行</view>
+  <view wx:if="{{budgetStats.length === 0}}" class="empty card">
+    <view class="empty__icon">💳</view>
+    <view class="empty__title">暂无预算</view>
+    <view class="muted">在“预算”页设置后，这里会显示执行情况。</view>
+  </view>
+  <view wx:else class="stats-list">
+    <view wx:for="{{budgetStats}}" wx:key="id" class="stat card">
+      <view class="stat__header">
+        <view class="stat__name">{{item.icon}} {{item.categoryName}}</view>
+        <view class="{{item.remain < 0 ? 'expense' : 'income'}}">剩余 ¥{{item.remainText}}</view>
+      </view>
+      <view class="bar">
+        <view class="bar__inner {{item.percent > 100 ? 'over' : ''}}" style="width: {{item.widthPercent}}%;"></view>
+      </view>
+      <view class="muted">预算 ¥{{item.amountText}} · 已用 ¥{{item.spentText}} · {{item.percent}}%</view>
+    </view>
+  </view>
+
+  <view class="section-title">支出分类排行</view>
+
+  <view wx:if="{{categoryStats.length === 0}}" class="empty card">
+    <view class="empty__icon">📊</view>
+    <view class="empty__title">暂无支出统计</view>
+    <view class="muted">添加支出后，这里会显示分类占比。</view>
+  </view>
+
+  <view wx:else class="stats-list">
+    <view wx:for="{{categoryStats}}" wx:key="categoryId" class="stat card">
+      <view class="stat__header">
+        <view class="stat__name">{{item.icon}} {{item.name}}</view>
+        <view class="expense">¥{{item.amountText}}</view>
+      </view>
+      <view class="bar">
+        <view class="bar__inner" style="width: {{item.percent}}%;"></view>
+      </view>
+    </view>
+  </view>
+</view>

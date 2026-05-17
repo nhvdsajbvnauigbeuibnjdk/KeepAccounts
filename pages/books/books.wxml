@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card form">
+    <view class="form-title">{{editId ? '编辑账本' : '新增账本'}}</view>
+    <input class="input" maxlength="20" placeholder="账本名称，例如：家庭账本" value="{{name}}" bindinput="inputName" />
+    <input class="input" maxlength="40" placeholder="账本说明，可不填" value="{{description}}" bindinput="inputDescription" />
+    <view class="actions">
+      <button wx:if="{{editId}}" class="ghost-button action" bindtap="cancelEdit">取消</button>
+      <button class="primary-button action" bindtap="saveBook">{{editId ? '保存修改' : '新增账本'}}</button>
+    </view>
+  </view>
+
+  <view class="section-title">我的账本</view>
+  <view class="book-list">
+    <view wx:for="{{books}}" wx:key="id" class="book card">
+      <view class="book__main" bindtap="selectBook" data-id="{{item.id}}">
+        <view class="book__name">{{item.name}} <text wx:if="{{item.id === currentBookId}}" class="tag">当前</text></view>
+        <view class="muted">{{item.description || '暂无说明'}}</view>
+      </view>
+      <view class="book__ops">
+        <button class="ghost-button op" data-id="{{item.id}}" bindtap="editBook">编辑</button>
+        <button class="danger-button op" data-id="{{item.id}}" bindtap="removeBook">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

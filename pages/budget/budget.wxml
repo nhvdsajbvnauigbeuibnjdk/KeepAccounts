@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card header">
+    <view class="muted">{{currentBook.name}} · {{monthKey}}</view>
+    <view class="title">预算管理</view>
+    <view class="muted">可设置总预算，也可为餐饮、交通等支出分类单独设置预算。</view>
+  </view>
+
+  <view class="card form">
+    <view class="field-label">预算分类</view>
+    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="chooseCategory">
+      <view class="picker-row">{{selectedCategoryName}}</view>
+    </picker>
+
+    <view class="field-label">预算金额</view>
+    <view class="amount-input">
+      <text>¥</text>
+      <input type="digit" placeholder="0.00" value="{{amount}}" bindinput="inputAmount" />
+    </view>
+    <button class="primary-button submit" bindtap="saveBudget">保存预算</button>
+  </view>
+
+  <view class="section-title">本月预算</view>
+  <view wx:if="{{budgets.length === 0}}" class="empty card">
+    <view class="empty__icon">💳</view>
+    <view class="empty__title">还没有预算</view>
+    <view class="muted">先设置一个总预算，首页会显示预算进度。</view>
+  </view>
+
+  <view wx:else class="budget-list">
+    <view wx:for="{{budgets}}" wx:key="id" class="budget card">
+      <view class="budget__top">
+        <view>
+          <view class="budget__name">{{item.icon}} {{item.categoryName}}</view>
+          <view class="muted">预算 ¥{{item.amountText}} · 已用 ¥{{item.spentText}}</view>
+        </view>
+        <button class="danger-button mini" data-id="{{item.id}}" bindtap="deleteBudget">删除</button>
+      </view>
+      <view class="bar">
+        <view class="bar__inner {{item.percent > 100 ? 'over' : ''}}" style="width: {{item.widthPercent}}%;"></view>
+      </view>
+      <view class="budget__bottom {{item.remain < 0 ? 'expense' : 'income'}}">剩余 ¥{{item.remainText}} · {{item.percent}}%</view>
+    </view>
+  </view>
+</view>
